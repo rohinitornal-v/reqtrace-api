@@ -1,6 +1,6 @@
-# Day 1: Project setup (December 2, 2026)
+# Project setup (Module 1, Day 1)
 
-Module 1: API fundamentals
+December 2, 2026 · API fundamentals
 
 ## What I did
 
@@ -21,11 +21,13 @@ Module 1: API fundamentals
 
 ### Read one post
 
-What it does: sends a `GET` request for the single post with id 1. `1` is a path parameter. `-i` shows the status line and headers above the body. `GET` only reads, so nothing changes on the server.
+**What it does:** sends a `GET` request for the single post with id 1. `1` is a path parameter. `-i` shows the status line and headers above the body. `GET` only reads, so nothing changes on the server.
 
 ```bash
 curl -i "https://jsonplaceholder.typicode.com/posts/1"
 ```
+
+**Result**
 
 - Status: `200`
 - Content type: `application/json; charset=utf-8`
@@ -34,11 +36,13 @@ curl -i "https://jsonplaceholder.typicode.com/posts/1"
 
 ### Filter a list
 
-What it does: sends a `GET` request for the list of posts, narrowed by two query parameters. `userId=1` keeps only that user's posts and `_limit=2` returns at most 2. The quotes stop the shell from treating `?` and `&` as special characters.
+**What it does:** sends a `GET` request for the list of posts, narrowed by two query parameters. `userId=1` keeps only that user's posts and `_limit=2` returns at most 2. The quotes stop the shell from treating `?` and `&` as special characters.
 
 ```bash
 curl -i "https://jsonplaceholder.typicode.com/posts?userId=1&_limit=2"
 ```
+
+**Result**
 
 - Status: `200`
 - Content type: `application/json; charset=utf-8`
@@ -47,13 +51,15 @@ curl -i "https://jsonplaceholder.typicode.com/posts?userId=1&_limit=2"
 
 ### Create a post
 
-What it does: sends a `POST` request to create a new post. `-X POST` sets the method, `-H` adds a header saying the body is JSON, and `-d` supplies the body. The `\` at the end of a line continues the command on the next one.
+**What it does:** sends a `POST` request to create a new post. `-X POST` sets the method, `-H` adds a header saying the body is JSON, and `-d` supplies the body. The `\` at the end of a line continues the command on the next one.
 
 ```bash
 curl -i -X POST https://jsonplaceholder.typicode.com/posts \
   -H "Content-Type: application/json" \
   -d '{"title":"hello","body":"my first POST","userId":1}'
 ```
+
+**Result**
 
 - Status: `201` (created)
 - `location` header: `https://jsonplaceholder.typicode.com/posts/101`, the address of the new post.
@@ -62,11 +68,13 @@ curl -i -X POST https://jsonplaceholder.typicode.com/posts \
 
 ### Ask for a post that does not exist
 
-What it does: sends a `GET` request for post 9999, which is not there, to see how the API reports a missing resource.
+**What it does:** sends a `GET` request for post 9999, which is not there, to see how the API reports a missing resource.
 
 ```bash
 curl -i https://jsonplaceholder.typicode.com/posts/9999
 ```
+
+**Result**
 
 - Status: `404` (not found)
 - Body: an empty object `{}`.

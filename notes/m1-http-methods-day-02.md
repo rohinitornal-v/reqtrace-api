@@ -2,24 +2,29 @@
 
 ## ReqTrace endpoints
 
+- **Safe:** the request changes nothing on the server.
+- **Idempotent:** repeating the request leaves the same result.
+
 | Endpoint | Purpose | Safe | Idempotent |
 | --- | --- | --- | --- |
-| POST /requirements | Create a requirement | N | N |
-| GET /requirements | List requirements | Y | Y |
-| GET /requirements/{id} | Read one requirement | Y | Y |
-| DELETE /requirements/{id} | Remove a requirement | N | Y |
-| POST /tests | Create a test case | N | N |
-| POST /links | Link a requirement to a test | N | N |
-| GET /coverage | Report untested requirements | Y | Y |
+| `POST /requirements` | Create a requirement | N | N |
+| `GET /requirements` | List requirements | Y | Y |
+| `GET /requirements/{id}` | Read one requirement | Y | Y |
+| `DELETE /requirements/{id}` | Remove a requirement | N | Y |
+| `POST /tests` | Create a test case | N | N |
+| `POST /links` | Link a requirement to a test | N | N |
+| `GET /coverage` | Report untested requirements | Y | Y |
 
-## Why could sending POST /links twice be a problem?
-When POST/links is sent the first time req id and test case id are stored, and after the second request the same pair is stored twice. Reading requirement 1 would show test 5 listed twice, as if two tests check it when there's only one. Test counts would be wrong too.
-The request clashes with what already exists. the server keeps the first link and doesn't save a second.
+## Why could sending `POST /links` twice be a problem?
+
+When `POST /links` is sent the first time, the requirement id and test case id are stored. If the server saves whatever it receives, the second request stores the same pair again. Reading requirement 1 would show test 5 listed twice, as if two tests check it when there's only one. Test counts would be wrong too.
+
+The second request clashes with what already exists, so the server should keep the first link and not save another.
 
 | Request | Server response | Links stored |
 | --- | --- | --- |
-| First POST /links (requirement 1, test 5) | 201 Created | 1 |
-| Same request again | 409 Conflict | still 1 |
+| First POST /links (requirement 1, test 5) | `201 Created` | 1 |
+| Same request again | `409 Conflict` | still 1 |
 
 ## curl calls
 
@@ -58,4 +63,4 @@ JSONPlaceholder only pretends to make these changes, so the real post stays as i
 
 ### GET and POST
 
-See [Day 1 notes](m1-day-01.md).
+See the [Day 1 notes](m1-day-01.md).

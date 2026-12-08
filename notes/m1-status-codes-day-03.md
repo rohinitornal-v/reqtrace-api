@@ -4,10 +4,10 @@
 
 | Class | Meaning |
 | --- | --- |
-| 2xx | Success |
-| 3xx | Redirect |
-| 4xx | The client's mistake |
-| 5xx | The server's failure |
+| `2xx` | Success |
+| `3xx` | Redirect |
+| `4xx` | The client's mistake |
+| `5xx` | The server's failure |
 
 `401` means not logged in. `403` means logged in, or known, but not allowed.
 
@@ -20,8 +20,7 @@
 | Cache-Control | Whether the reply can be reused | `max-age=43200` |
 | Authorization | Who is making the request | `Bearer <token>` |
 
-
-## Script: `scripts/status_probe.py`
+## Script: [status_probe.py](../scripts/status_probe.py)
 
 Output:
 
@@ -41,11 +40,11 @@ Output:
 
 | Situation | Status code | Why |
 | --- | --- | --- |
-| A requirement is created | 201 | A new item now exists |
-| The requirement id does not exist | 404 | No requirement has that id |
-| The same link is sent twice | 409 | The link already exists |
-| The input is invalid | 422 | Invalid Content|
-| The caller has not logged in | 401 | Login first|
+| A requirement is created | `201` | A new item now exists |
+| The requirement id does not exist | `404` | No requirement has that id |
+| The same link is sent twice | `409` | The link already exists |
+| The input is invalid | `422` | The server can't accept what was sent |
+| The caller has not logged in | `401` | The server doesn't know who is asking |
 
 ## What I learned
 
@@ -55,4 +54,3 @@ Output:
 - `409` means the request clashes with what already exists, such as a duplicate link.
 - Headers describe the message: its format, a new item's address, caching and who is asking.
 - With `requests` I can call an API from Python and read `status_code`. A `timeout` stops it waiting forever.
-
